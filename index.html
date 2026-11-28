@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>SALÓN BRAVO · acceso</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef1f6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2937;-webkit-user-select:none;user-select:none}
+.c{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:26px 22px;width:min(92vw,380px)}
+h1{margin:0 0 4px;font-size:1.35rem}p{margin:6px 0;font-size:.92rem;color:#4b5563;line-height:1.4}
+input[type=text]{width:100%;font:600 1.15rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:12px;border:2px solid #cbd5e1;border-radius:10px;margin:12px 0 8px;-webkit-user-select:text;user-select:text}
+input[type=text]:focus{outline:0;border-color:#2563eb}
+button{width:100%;font:700 1rem system-ui;padding:12px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;cursor:pointer}button:disabled{opacity:.6}
+label{display:flex;gap:8px;align-items:center;font-size:.88rem;margin:4px 0 12px;color:#374151}
+.e{color:#b91c1c;font-size:.9rem;min-height:1.2em;margin-top:8px}.s{font-size:.78rem;color:#6b7280;margin-top:14px}
+</style></head>
+<body><form class="c" id="f" autocomplete="off">
+<h1>🔒 SALÓN BRAVO</h1>
+<p>Acceso privado. Escribe tu <b>código personal</b>.</p><p>📶 Necesita conexión a internet.</p>
+<input type="text" id="k" placeholder="00-XXXX-XXXX" maxlength="14" autocapitalize="characters" spellcheck="false" inputmode="text">
+<label><input type="checkbox" id="r" checked> Recordar en este dispositivo</label>
+<button id="b">Entrar</button>
+<div class="e" id="e"></div>
+<p class="s">El código es personal e intransferible. No lo compartas.</p>
+</form>
+<script>
+(function(){
+var SLOTS={"01": {"s": "T9mtj50Q638V10WBOGQ1WA==", "i": "ydQ266iPb04wd7Cm", "c": "xVIDR3lcDcqDRobhr7kkCfcUPHHqCf46EOiQEZkuAYKCbrapVB/3oACZAVG9wvIw"}, "02": {"s": "JHcFseBhy9TLhbU7coZY0Q==", "i": "UQ/V5orZ7IVcCB7X", "c": "q6WPwmRbH3Bv/azScVSjDHNXVttfFaEAfc2UfOir5gQ6C+UI9FJ5mJQ3CAOckIYs"}, "03": {"s": "XyH3/5TRIVqJqzrMghrByw==", "i": "9HigDMwRITdvgIgs", "c": "tsQCvPrd8SYE+isTnpOZuTMdCitHspWqljcbzEpp/MXSTRcq78HjomJQ18sAJo0S"}, "04": {"s": "TeZ+pX9M/CB5lVpn8KwY/g==", "i": "l1CzlgqEPOL/SRxo", "c": "Pc1tbk9eiu3/HS+9VxWMFcM/IFquiaNpssT07Xbs1zqvWkOGi0NclTz6Oq3W5obB"}, "05": {"s": "H2JOETkl57TVeHkyIPF07A==", "i": "rcY51DqolLRFE/DD", "c": "FIMWQf2XipZ3+RG92LXyVARIYUQO8vZ3YDBCLLoYSJyQHEeFiEqP+Fa85RgPrZjb"}, "06": {"s": "F4lTIjqFYZu+2Cw5qHKCTw==", "i": "aqH2Pjl5bXDMVCbT", "c": "aGCgubcG2MawF7I63kI4m+GNrVjTlyrMdi/r2qVwRitgyiGBZN0OA2umscS19evj"}, "07": {"s": "9pdXsCiqrKKXeNTFemVkmA==", "i": "g3h86tMJegnqCZEb", "c": "DbToYKcE3RdBlPxwWiu+yBy+DHCCHE6jpdurFUdjE68QUsTmkuaTjQYiQfTJhG51"}, "08": {"s": "muaDo2NTaFvRxovIfK+TbA==", "i": "9D9KM8zVQwEYqCIz", "c": "WmaEi0a9AS/nIT33TPMXBdldpa/1Rp1oJEwHSIe05jzXfj+E6DB80EPJ9EgbwQ+A"}, "09": {"s": "SvmF5+WED7R6pEzEJG95eg==", "i": "2HmnGJoRxODRaeeM", "c": "ail8ojceNI3qUba4tCV0ohVZLRScakGcnJPLFc7ImKiUhqnokZHYoAC0wJ7610Ml"}, "10": {"s": "c3q3W8EMymDwzV9TE75FUQ==", "i": "ZhnTaHUuP80NWesh", "c": "QWRXz1jAtOLrlKkE8bCSCyTpQMDcgEmTBhjAYTxR+8ca8cUtv0SmILweLoAEt9az"}, "11": {"s": "BpfMJ+2/Fl2jAU4FZVcaxg==", "i": "64wkKwY5TYTtpluu", "c": "cBBCsaR8Phjk50b3WrtPPlEICEShW5ISio8BfimkZXCS/SAttYlJIlIrLvYx01Wm"}, "12": {"s": "iOZsIz/gL6r28AuGY+gVUQ==", "i": "sFpLpg/gjyfPWjKj", "c": "2q7ge3KBRe7uaGpuAMsLi4NH9zlXVEl0oP1eFqIP9RBlMOKLb25smkSqOKirQ19g"}, "13": {"s": "yQ8Ec+edDzgQFWxThPv5rA==", "i": "xLPn3d8Ik97M2eJt", "c": "CjLEqe+sQS1XLw2RdgMpCgMPeiMyG9+zur/aTpu9wdxK1O6W8MzlpIHv5hQNkN9a"}, "14": {"s": "9yk8EESi1xuuvGhDc6uVkA==", "i": "9mpR/2d1tdT6M71p", "c": "lFRjMnrThcZyON2efU/CCOEoPsXo1s4nVAljv+lFRXz7B3ZeOKxS5rpcO5bykVUp"}, "15": {"s": "7mRe+7O1ujlxgWrAr4bRZg==", "i": "SLMEcmXMUcHJcR2f", "c": "tpdFfRhL9nc6HKSpw3Es+f8TBGV7wP1HgRL89gJkkqZaqLljqjzFoWfv07G2stQO"}, "16": {"s": "kTxpp+wzUgV7Acrj7ClzgA==", "i": "6lLBNoaOQh6kXcX7", "c": "jOHH8x0eh35zLJDkvSANqFL62PVqxRFka+a2q50EyihvNt4cs2gzvc74LSxCWlOQ"}, "17": {"s": "cVKr1QgPCf9ssmPEBhALCA==", "i": "9bhMLLozi1nYyQ6N", "c": "lDhZbcfP9/mqliNnM2mOl0KxOfB23RxCb/WhPHGx3nlnl2Caot3BaLizvMYHrf3b"}, "18": {"s": "ZXMEJsIiNMRCUo/yLBmDew==", "i": "35It63vvUemaz4LI", "c": "XhfnAmhMU7+Uow4i97PcUWRwqGDGbLC9G77T8WXxdvRYDSC6+omuEjqi9bcVBwrZ"}, "19": {"s": "CnOnQfJzYFYpfUpDBSB/gg==", "i": "Vb0WXa5qw0Sz9y5N", "c": "vlX57lUGltKIJCQcLjL13Svb1BNwIhFOMjGzSV1Lvh/zTrmMqyZNAzltf2YoM1eE"}, "20": {"s": "i9SkpCi6P9jg7/c9Qq8m6g==", "i": "7rX0siRlDgq7EeYm", "c": "wHnqVBNW2MZCj+SiW0R6timUznHJT7u9lqZ6MlkPw/esPWTfxblsHB2jnpgreGd2"}, "21": {"s": "nxSwIDegDn5UyRoFBwqMvA==", "i": "VN6r+z7T/fEINmy2", "c": "2fag+mSFebxHlxBIYvb/VWjdKghsJyNte8R282wuVGPG5U2zXVbwvS+xr6aOVgfR"}, "22": {"s": "WJTuW/F5lHAMMbSbMJue9Q==", "i": "LYkM4FeTF3GenrQc", "c": "R8GYunf978U57OzdsVgsd5IEZ8MDN6CaHPG+fZlwSNEAnvQ1wdccZFwCqtl5wMu0"}, "23": {"s": "ufdqjfnvG/0+nA/3TrnFzQ==", "i": "ylWw+YjEkfrzkRio", "c": "akC00ksCp+AunGAO2eONkdAP2me2aRTpTnmW8kr5CWb1iHmQ9QQS3wmDL9rdMOqt"}, "24": {"s": "eqcauu+XshRlEGuGQC4fLQ==", "i": "sGa1A/tI7Sujg5Hq", "c": "XxxKQ2F8gIqse2eHr+A3UDQeX/Dm1Fb+w7yKQCBgtQh1T2sN6WFprGatlIoQGHlv"}, "25": {"s": "fq1Gw4nyP1bDsNUsDX4TrA==", "i": "gQa3qmvt6ro1w0Hx", "c": "MOnDllnuH6syHs9ovF5q9wOdiVwiGN0US0HiOX+JKaEttTNGjwHbUaDyVKaA0wax"}, "26": {"s": "sGsP+m+xzsPcqgLvmWY93g==", "i": "Z+8phMhWgfhLVMRt", "c": "4tk7oeFzrMrfNuPAQDWlY5G0Z+L1W3JahcKUTrw/pi8/cRkkiRMTiRvUFEqDkOos"}, "27": {"s": "6MDg5Y0OgD68GGtF2hWtbw==", "i": "klKiU5Dve9Ewtz+b", "c": "/Op+qrtwPz0M9xSDg2mkBKTrw/hWboE2RvJ1Wg3c4y0pUsjGwK611btsa+mT4yAK"}, "28": {"s": "QneFTN5AYLqraXZcZTY0sg==", "i": "yuYCT9LN/rD3Xtcn", "c": "ipJtJi3c+nfIJ6wSHhqwGHm+nahyK8Qj+lz6D2s7JKX49l/tv7n6GZwhh4Ts1fbi"}, "29": {"s": "2WHszLikuhqimXrOXWV/pw==", "i": "Jy3G88T2B1Mb4QIi", "c": "vmzecEqN2eLNelhzyzC7DN/b3VLrlbQmQwH2mvkpdL0Gu8Pag6XmfGpH6EjG8ak1"}, "30": {"s": "84094LWb/OGLAiat9nCkwg==", "i": "K6LVt0xwecJAABIY", "c": "pF/PWhLrVTtTo8L5MpiD5bzitoLLbnO7clFmn/gwLAfkiTLfWQHGxs3cIuDruR0T"}},IT=250000,GC='https://salonbravo.goatcounter.com/count',SK='sb_acc_v1';
+function px(p,t,ev){try{var i=new Image();i.referrerPolicy='no-referrer';i.src=GC+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(t||p)+(ev?'&e=true':'')+'&rnd='+Math.random()}catch(x){}}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function norm(v){return (v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+var f=document.getElementById('f'),k=document.getElementById('k'),r=document.getElementById('r'),b=document.getElementById('b'),e=document.getElementById('e');
+function fail(m){e.textContent=m;b.disabled=false;b.textContent='Entrar'}
+function go(code,auto){var c=norm(code),n=c.slice(0,2),s=SLOTS[n];
+ if(!window.crypto||!crypto.subtle||!window.DecompressionStream)return fail('Este navegador es antiguo: abre la web con Chrome, Safari o Firefox actualizados.');
+ if(c.length!==10||!s){if(!auto)px('/acceso-fallido','Código no válido',true);try{localStorage.removeItem(SK)}catch(x){}return fail(auto?'':'Código no válido.')}
+ b.disabled=true;b.textContent='Comprobando…';e.textContent='';
+ crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey'])
+ .then(function(pk){return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(s.s),iterations:IT,hash:'SHA-256'},pk,{name:'AES-GCM',length:256},false,['decrypt'])})
+ .then(function(kek){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(s.i)},kek,b64(s.c))})
+ .then(function(raw){var K=new Uint8Array(raw);b.textContent='Abriendo…';
+   try{if(r.checked)localStorage.setItem(SK,c);else localStorage.removeItem(SK)}catch(x){}
+   px('/acceso/'+n,'Acceso nº '+n,true);
+   return Promise.all([crypto.subtle.importKey('raw',K,'AES-GCM',false,['decrypt']),fetch('d.bin?'+Date.now(),{cache:'no-store'}).then(function(x){if(!x.ok)throw 'red';return x.arrayBuffer()}),K])})
+ .then(function(a){var buf=new Uint8Array(a[1]);return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},a[0],buf.slice(12)).then(function(pt){return [pt,a[2]]})})
+ .then(function(a){var ds=new Blob([a[0]]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(ds).text().then(function(h){return [h,a[1]]})})
+ .then(function(a){var K=a[1],kb='';for(var i=0;i<K.length;i++)kb+=String.fromCharCode(K[i]);
+   var h=a[0].split('__SBWM__').join(n).split('__SBK__').join(btoa(kb));
+   document.open();document.write(h);document.close()})
+ .catch(function(x){if(x==='red'||(x&&x.name==='TypeError'))return fail('Sin conexión. Esta web solo funciona conectada a internet.');
+   if(!auto)px('/acceso-fallido','Código incorrecto',true);try{localStorage.removeItem(SK)}catch(y){}fail(auto?'Tu código ya no es válido. Escríbelo de nuevo.':'Código incorrecto.')})}
+try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})});if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('sb-')===0)caches.delete(k)})})}catch(x){}
+f.onsubmit=function(ev){ev.preventDefault();go(k.value,false)};
+px('/','Acceso (portada)',false);
+var sv=null;try{sv=localStorage.getItem(SK)}catch(x){}
+if(sv){k.value=sv.slice(0,2)+'-'+sv.slice(2,6)+'-'+sv.slice(6);go(sv,true)}
+})();
+</script></body></html>
